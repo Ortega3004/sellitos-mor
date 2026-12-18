@@ -1,0 +1,10 @@
+
+{
+  "name": "Sellitos Mor",
+  "short_name": "Sellitos Mor",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5eee5",
+  "theme_color": "#4b3025",
+  "description": "Tu tarjeta digital de visitas de mör Coffee & Snacks"
+}
