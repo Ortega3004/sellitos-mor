@@ -114,6 +114,34 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+    
+async function probarConexion() {
+  const estado = document.createElement("p");
+  estado.id = "estadoConexion";
+  estado.textContent = "Conectando con Supabase...";
+  estado.style.padding = "12px";
+  document.body.appendChild(estado);
+
+  try {
+    const respuesta = await fetch(
+      SUPABASE_URL + "/rest/v1/",
+      {
+        headers: {
+          apikey: SUPABASE_KEY
+        }
+      }
+    );
+
+    estado.textContent = respuesta.ok
+      ? "☕ Conexión con Supabase correcta"
+      : "No se pudo conectar. Código: " + respuesta.status;
+  } catch (error) {
+    estado.textContent = "Error de conexión. Revisa internet.";
+  }
+}
+
+probarConexion();
+
 
 console.log("Sellitos Mor: conexión preparada");
 </script>
