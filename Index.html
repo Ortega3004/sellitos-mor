@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4b3025">
+  <title>Sellitos Mor</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5eee5;
+      color: #4b3025;
+      text-align: center;
+    }
+    header {
+      background: #4b3025;
+      color: #fff4e8;
+      padding: 28px 16px;
+    }
+    h1 { margin: 0; font-size: 30px; }
+    .card {
+      background: white;
+      margin: 24px 16px;
+      padding: 24px 16px;
+      border-radius: 18px;
+      box-shadow: 0 3px 12px #00000012;
+    }
+    .sellos {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .sello {
+      border: 2px solid #b99b83;
+      border-radius: 50%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      color: #a58a73;
+    }
+    .sello.lleno {
+      background: #4b3025;
+      color: white;
+      border-color: #4b3025;
+    }
+    .premio {
+      background: #f5eee5;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    button {
+      background: #4b3025;
+      color: white;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 24px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mör Coffee & Snacks</h1>
+    <p>Sellitos Mor ☕</p>
+  </header>
+
+  <main class="card">
+    <h2>¡Bienvenido!</h2>
+    <p>Tu tarjeta de visitas</p>
+    <h2 id="contador">0 de 10 visitas</h2>
+    <div class="sellos" id="sellos"></div>
+
+    <div class="premio">
+      <strong>5 visitas</strong>
+      <p>🥤 Una soda italiana</p>
+    </div>
+    <div class="premio">
+      <strong>10 visitas</strong>
+      <p>☕ Una bebida y un snack</p>
+    </div>
+    <p>¡Gracias por visitarnos!</p>
+  </main>
+
+  <script>
+    const sellos = document.getElementById("sellos");
+    for (let i = 1; i <= 10; i++) {
+      const sello = document.createElement("div");
+      sello.className = "sello";
+      sello.textContent = i;
+      sellos.appendChild(sello);
+    }
+  </script>
+</body>
+</html>
